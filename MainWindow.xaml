@@ -1,0 +1,39 @@
+<Window x:Class="G26W13WPFDataGrid.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:G26W13WPFDataGrid"
+        mc:Ignorable="d"
+        Title="건담 목록" Height="420" Width="720">
+    <DockPanel Margin="16">
+        <UniformGrid DockPanel.Dock="Bottom" Columns="2" Margin="0,12,0,0">
+            <Button Content="추가" Command="{Binding AddCommand}" Margin="0,0,6,0" />
+            <!-- 응용: 삭제 -->
+            <Button Content="삭제" Command="{Binding RemoveCommand}" Margin="6,0,0,0" />
+        </UniformGrid>
+
+        <!-- 응용: 소속 필터 -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="소속 필터" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox Width="120"
+                      ItemsSource="{Binding FactionFilters}"
+                      SelectedItem="{Binding SelectedFilter}" />
+        </StackPanel>
+
+        <Image DockPanel.Dock="Right" Width="240" Margin="12"
+               Source="{Binding SelectedImagePath}"/>
+
+        <!-- 응용: 열 이름을 한글로 직접 지정 -->
+        <DataGrid ItemsSource="{Binding Gundams}"
+                  SelectedItem="{Binding SelectedMS}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="이름" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="기체 번호" Binding="{Binding Model}" Width="*" />
+                <DataGridTextColumn Header="소속" Binding="{Binding Faction}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

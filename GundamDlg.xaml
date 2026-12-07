@@ -1,0 +1,32 @@
+<Window x:Class="G26W13WPFDataGrid.GundamDlg"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:G26W13WPFDataGrid"
+        mc:Ignorable="d"
+        Title="건담 정보" Width="320"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        FocusManager.FocusedElement="{Binding ElementName=NameInput}">
+    <Window.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
+    </Window.InputBindings>
+    <StackPanel Margin="16">
+        <TextBlock Text="이름" />
+        <TextBox x:Name="NameInput" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="모델" Margin="0,8,0,0" />
+        <TextBox Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock Text="소속" Margin="0,8,0,0" />
+        <ComboBox
+            ItemsSource="{Binding Factions}"
+            SelectedItem="{Binding Faction, Mode=TwoWay}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="확인" Width="72" IsDefault="True"
+                    Command="{Binding OkCommand}" />
+            <Button Content="취소" Width="72" Margin="8,0,0,0"
+                    Command="{Binding CancelCommand}" />
+        </StackPanel>
+    </StackPanel>
+</Window>
